@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff6f00;
+            margin-bottom: 20px;
+        }
+
+        /* Add Member button */
+        .add-member {
+            display: inline-block;
+            background-color: #ff6f00;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .add-member:hover {
+            background-color: #e65c00;
+            transform: scale(1.05);
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #ff6f00;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #ffe0b2;
+        }
+
+        td[colspan] {
+            text-align: center;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            table, th, td {
+                display: block;
+            }
+            tr {
+                margin-bottom: 15px;
+                display: block;
+            }
+            th {
+                display: none;
+            }
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 10px;
+                border-bottom: 1px solid #ddd;
+            }
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #ff6f00;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Members</h2>
+    <a href="{% url 'member_add' %}" class="add-member">+ Add Member</a>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+        {% for member in members %}
+        <tr>
+            <td data-label="Name">{{ member.name }}</td>
+            <td data-label="Email">{{ member.email }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No members found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

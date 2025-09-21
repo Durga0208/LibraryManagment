@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Records</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+
+        /* Add Record button */
+        .add-record {
+            display: inline-block;
+            background-color: #00796b;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .add-record:hover {
+            background-color: #004d40;
+            transform: scale(1.05);
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #00796b;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f4f7f8;
+        }
+
+        tr:hover {
+            background-color: #e0f2f1;
+        }
+
+        td[colspan] {
+            text-align: center;
+            font-style: italic;
+            color: #555;
+        }
+
+        @media (max-width: 600px) {
+            table, th, td {
+                display: block;
+            }
+            tr {
+                margin-bottom: 15px;
+                display: block;
+            }
+            th {
+                display: none;
+            }
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding: 8px 10px;
+                border-bottom: 1px solid #ddd;
+            }
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #00796b;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Borrow Records</h2>
+    <a href="{% url 'borrow_add' %}" class="add-record">+ Add Borrow Record</a>
+
+    <table>
+        <tr>
+            <th>Member</th>
+            <th>Book</th>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td data-label="Member">{{ record.member.name }}</td>
+            <td data-label="Book">{{ record.book.title }}</td>
+            <td data-label="Borrow Date">{{ record.borrow_date }}</td>
+            <td data-label="Return Date">{{ record.return_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No borrow records found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

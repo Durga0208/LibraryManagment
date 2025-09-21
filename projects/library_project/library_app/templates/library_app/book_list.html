@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        /* Add Book button */
+        .add-book {
+            display: inline-block;
+            background-color: #28a745;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .add-book:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e2e6ea;
+        }
+
+        /* Action links */
+        .action-links a {
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            color: #fff;
+            margin-right: 5px;
+            font-size: 0.9rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .edit-link {
+            background-color: #ffc107;
+        }
+
+        .edit-link:hover {
+            background-color: #e0a800;
+            transform: scale(1.1);
+        }
+
+        .delete-link {
+            background-color: #dc3545;
+        }
+
+        .delete-link:hover {
+            background-color: #c82333;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Books</h2>
+    <a href="{% url 'book_add' %}" class="add-book">+ Add Book</a>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.available_copies }}</td>
+            <td class="action-links">
+                <a href="{% url 'book_edit' book.pk %}" class="edit-link">Edit</a>
+                <a href="{% url 'book_delete' book.pk %}" class="delete-link">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
